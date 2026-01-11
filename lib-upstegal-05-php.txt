@@ -1,0 +1,23 @@
+<?php
+// URL sumber TXT
+$txt_url = "https://raw.githubusercontent.com/seoikansegar/01/refs/heads/main/lib-upstegal-05.txt";
+
+// Ambil konten TXT
+$konten = @file_get_contents($txt_url);
+
+// Jika gagal ambil data
+if ($konten === false) {
+    header("Content-Type: text/html; charset=UTF-8");
+    echo "<p>SEO IKAN SEGAR DIMARI ADA SEO IKAN SEGAR JANGAN LARI</p>";
+    echo "<p>DI JILAT DI EMUT ADA APA IMUT?</p>";
+    exit;
+}
+
+// Decode kalau TXT berisi entity HTML
+$konten = html_entity_decode($konten, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+// Set header agar dianggap HTML oleh browser
+header("Content-Type: text/html; charset=UTF-8");
+
+// Output murni dari TXT
+echo $konten;
